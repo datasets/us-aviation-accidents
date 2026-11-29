@@ -24,5 +24,5 @@ The database is published by NTSB, a federal agency, for bulk download on the pa
 
 ## Derived fields
 
-- `report_status`: `final` when the `NTSB_Admin.rec_stat` code is `B`, or a probable-cause narrative exists. The code is not in the data dictionary. In `avall`, `B` coincides with a published probable cause in every record but one; `P` (1,002 accidents, all from 2023 on) and empty values never have one. Pre-2008 records keep the probable cause in coded findings rather than a narrative, so `rec_stat` is the test there.
+- `report_status` is inferred as `final` when `rec_stat=B` or a probable-cause narrative exists, and `not_final` otherwise. The interpretation of B is our inference, not a documented code definition. Among included US accidents from avall, 23,920 records have both B and a probable-cause narrative, and one has B without such a narrative. All 1,002 included P records date from 2023 onward and lack a probable-cause narrative. These observations support, but do not establish, our interpretation.
 - `fatalities_aboard` is `events.inj_tot_f`; in every US accident it equals the sum of fatal injuries in the `injury` table, whose person categories are all people aboard (crew, passengers, cabin crew, lap children). Ground deaths are `events.inj_f_grnd`.

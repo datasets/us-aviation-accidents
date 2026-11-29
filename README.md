@@ -1,4 +1,4 @@
-Every civil aviation accident in the United States in the National Transportation Safety Board (NTSB) aviation accident database, from 1982 to October 2026: 83,942 accidents. Two files: one row per accident (date, state, aircraft category, the federal rules the flight operated under, highest injury, deaths, report status; no personal names), and yearly counts of accidents and deaths aboard for 1982-2025 by operation category (Part 121 air carriers, Part 135 commuter and on-demand, Part 91 general aviation, other) and highest injury. Source: NTSB's downloadable aviation database.
+This dataset contains 83,942 accidents in NTSB’s aviation database, dated 1 January 1982 to 28 October 2026 and selected using the US location rules below. Coverage includes civil aviation, public-use and military-coded records, and one Part 437 rocket accident. Two files: one row per accident (date, state, aircraft category, the federal rules the flight operated under, highest injury, deaths, report status; no personal names), and yearly counts of accidents and deaths aboard for 1982-2025 by operation category (Part 121 air carriers, Part 135 commuter and on-demand, Part 91 general aviation, other) and highest injury. Source: NTSB's downloadable aviation database.
 
 This is a frozen snapshot of the NTSB database dated 1 November 2026, which holds accidents up to 28 October 2026. NTSB has announced that the downloadable database moves to its Enterprise API platform on 5 April 2027.
 
@@ -6,7 +6,7 @@ This is a frozen snapshot of the NTSB database dated 1 November 2026, which hold
 
 In the ten years 2016-2025, US air carriers flying under Part 121 (airlines and large cargo carriers) had 6 fatal accidents, in which 75 people aboard died; 67 of them died in one accident, the collision between a regional airliner and a US Army helicopter near Washington National Airport on 29 January 2025. In the same ten years general aviation flights under Part 91 had 1,819 fatal accidents, in which 3,028 people aboard died: about 300 deaths a year.
 
-These are counts, not rates. The dataset has no flight hours, departures or passenger numbers, and the two sectors fly very different amounts and kinds of flights, so the numbers do not say how much safer one kind of flight is than the other. 2025 is preliminary: a third of its accidents were still under investigation.
+These are counts, not rates. The dataset has no flight hours, departures or passenger numbers, and the two sectors fly very different amounts and kinds of flights, so the numbers do not say how much safer one kind of flight is than the other. Counts, not rates; 2024 and 2025 are preliminary. Under our inferred report-status rule, 58 of 1,174 accidents in 2024 (4.94%) and 383 of 1,155 in 2025 (33.16%) are assigned not_final; both years are marked preliminary.
 
 ## Data
 
@@ -19,8 +19,8 @@ One row per year (1982-2025), operation category and highest injury (880 rows; e
 - `highest_injury`: the most serious injury anyone suffered: `fatal`, `serious`, `minor`, `none` or `unknown`.
 - `accidents`: number of accidents.
 - `fatalities_aboard`: people aboard the aircraft who died. Deaths on the ground are not included.
-- `not_final_reports`: how many of these accidents had no completed NTSB report in the snapshot.
-- `year_status`: `preliminary` for 2024 (58 of 1,174 accidents without a completed report) and 2025 (383 of 1,155); `final` for every other year (more than 2% not completed makes a year preliminary).
+- `not_final_reports`: number of accidents assigned `not_final` under this dataset’s inferred report-status rule.
+- `year_status`: publisher-derived label: `preliminary` when more than 2% of a year’s accidents are assigned `not_final`; `final` otherwise. This threshold marks 2024 (58/1,174) and 2025 (383/1,155) preliminary. It is not an NTSB certification that other years are complete.
 
 ### data/accidents.csv
 
@@ -32,7 +32,7 @@ The category comes from the part of the Federal Aviation Regulations (14 CFR) th
 
 - `part_121`: air carriers under Part 121, which covers scheduled airlines and also large cargo carriers (such as UPS and Atlas Air) and some charter flights.
 - `part_135`: commuter and on-demand operators under Part 135: small scheduled commuter airlines, air taxis, charters and air ambulances.
-- `part_91`: general aviation under Part 91: private and business flying, flight training, and so on, including fractional ownership (subpart K) and special flight operations (91F).
+- `part_91`: general aviation under Part 91: private and business flying, flight training, and so on, operations recorded under NTSB codes `091`, `091K` or `091F`, including fractional-ownership operations.
 - `other`: everything else: agricultural flights (Part 137, the largest group), external-load helicopter work (Part 133), public-use government flights, foreign air carriers (Part 129), ultralights (Part 103), Part 125, non-US registered aircraft and unknown.
 
 NTSB's own "general aviation" statistics are broader than `part_91`: they also include some of the operations here in `other`, such as agricultural and external-load flights.
@@ -40,11 +40,11 @@ NTSB's own "general aviation" statistics are broader than `part_91`: they also i
 ## Coverage and caveats
 
 - **Scope.** Accidents only (NTSB event type ACC), not incidents. Accidents NTSB records as in the USA, including Puerto Rico, Guam and other territories and nearby ocean areas; 286 older records with no country but a Puerto Rico or US ocean-area code are included, and about 170 accidents with no location at all are not. Foreign accidents that NTSB helped investigate are excluded.
-- **Several aircraft, one accident.** 1,105 accidents involved more than one aircraft. Each is counted once, in the first of `part_121`, `part_135`, `part_91`, `other` that any of its aircraft flew under; `all_far_parts` lists them all. The 2025 Washington collision (an airliner and an Army helicopter) is therefore a `part_121` accident, and its 67 deaths include the 3 aboard the helicopter. NTSB's annual tables count such an accident in each category it touches, so their category totals can be slightly higher.
+- **Several aircraft, one accident.** 1,105 accidents involved more than one aircraft. Each is counted once, in the first of `part_121`, `part_135`, `part_91`, `other` that any of its aircraft flew under; `all_far_parts` lists them all. The 2025 Washington collision (an airliner and an Army helicopter) is therefore a `part_121` accident, and its 67 deaths include the 3 aboard the helicopter. These totals use this dataset’s exclusive category-assignment rule and should not be treated as reproductions of NTSB’s published annual totals.
 - **Deaths on the ground.** `fatalities_aboard` counts people aboard only. Deaths on the ground are in `ground_fatalities`, which is not recorded for most accidents from 2000 to 2019, so it is not summed in the yearly file. 124 accidents are `fatal` with no deaths aboard: someone on the ground, or a person struck outside the aircraft (for example a ramp worker), died. The 4 November 2025 UPS crash at Louisville killed 3 people aboard and 11 on the ground.
 - **Dates.** The date is NTSB's event date. Many recent records give the time in UTC, so an evening accident can carry the next day's date: the Washington collision, at 8:48 pm local time on 29 January 2025, is dated 2025-01-30.
 - **Recent years change.** Classification, injury level and counts can change until a report is complete. 2024 and 2025 are marked preliminary; 2026 is partial and only in `accidents.csv`.
-- **Report status.** `final` means NTSB's record status is "completed" (probable cause determined). 172 accidents from before 2008 are not marked completed in the database even though they are long closed.
+- **Report status.** We infer `final` when `NTSB_Admin.rec_stat` is `B` or a probable-cause narrative exists; otherwise we assign `not_final`. Interpreting `B` as completed is our inference, not a documented NTSB code definition. There are 172 pre-2008 accidents assigned `not_final`; their actual investigation status has not been verified.
 - **No rates.** There are no exposure figures (flight hours, departures, passengers). Accident counts fell for decades as flying changed; a count going down is not by itself evidence that flying got safer.
 
 ## Source and licence
