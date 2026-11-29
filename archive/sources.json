@@ -1,0 +1,55 @@
+{
+  "retrieved": "2026-11-29",
+  "user_agent": "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)",
+  "files": [
+    {
+      "name": "avall.zip",
+      "url": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=avall.zip",
+      "in_repository": false,
+      "bytes": 97140358,
+      "sha256": "c1a447835b41104737f8c3fcf6b2bbaa4b6a00f506fe7668b528d3b3a2f78bbc"
+    },
+    {
+      "name": "Pre2008.zip",
+      "url": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=Pre2008.zip",
+      "in_repository": false,
+      "bytes": 154517908,
+      "sha256": "89e2df6d848e7ab3b42e7d7c7a03ff403303057a26ca04c95b3ea67201c3ce74"
+    },
+    {
+      "name": "ntsb-avdata-download-directory.html",
+      "url": "https://data.ntsb.gov/avdata",
+      "in_repository": true,
+      "bytes": 227527,
+      "sha256": "65cec90850035f2320b8bb5c5aef04ca38c384bd626888ac1d4a3ad02fd9ad34"
+    },
+    {
+      "name": "eadmspub.pdf",
+      "url": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=eadmspub.pdf",
+      "in_repository": true,
+      "bytes": 58852,
+      "sha256": "5073128dc8be4cc2e483f8138d1d124c2451f3f9b0df7c760bb08ab49d71ba79"
+    },
+    {
+      "name": "eadmspub_legacy.pdf",
+      "url": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=eadmspub_legacy.pdf",
+      "in_repository": true,
+      "bytes": 19112,
+      "sha256": "5639c72195e68ab4115e8e728ef788a9c0ddddef38be3d5dc727f370f570e6e1"
+    },
+    {
+      "name": "MDB_Release_Notes.pdf",
+      "url": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=MDB_Release_Notes.pdf",
+      "in_repository": true,
+      "bytes": 54606,
+      "sha256": "2bdd9ec386afc3ef7d9970d01553649f9a4b36715095480479c89bfc8eff80ca"
+    },
+    {
+      "name": "ntsb-website-policies.html",
+      "url": "https://www.ntsb.gov/about/Pages/Website-Policies.aspx",
+      "in_repository": true,
+      "bytes": 65177,
+      "sha256": "83553495971e148c7b1565038240ce3515ee474c70af38726c1f505ec5bd2a3b"
+    }
+  ]
+}

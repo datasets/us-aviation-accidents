@@ -1,0 +1,77 @@
+{
+  "name": "us-aviation-accidents",
+  "title": "US civil aviation accidents and fatalities, 1982-2025 (NTSB)",
+  "description": "Every civil aviation accident in the United States recorded in the National Transportation Safety Board (NTSB) aviation accident database from 1982 to October 2026: a slim event-level file (one row per accident, no personal names) and yearly counts of accidents and deaths aboard for 1982-2025, by operation category (Part 121 air carriers, Part 135 commuter and on-demand, Part 91 general aviation, other) and highest injury. Counts, not rates: no flight hours or passenger numbers are included.",
+  "status": "structured",
+  "version": "2026.11.0",
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (work of the US federal government). NTSB website policies: \"Content appearing on NTSB Web pages, in reports, recommendation, and public dockets, unless otherwise noted, was prepared by employees of the United States Government as part of their official duties and, therefore, is not subject to copyright.\"",
+      "path": "https://www.ntsb.gov/about/Pages/Website-Policies.aspx"
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Transportation Safety Board - Downloadable aviation datasets (avall.zip, 2008-present; Pre2008.zip, 1982-2007)",
+      "path": "https://data.ntsb.gov/avdata"
+    },
+    {
+      "title": "National Transportation Safety Board - eADMSPUB database schema (data dictionary)",
+      "path": "https://data.ntsb.gov/avdata/FileDirectory/DownloadFile?fileID=eadmspub.pdf"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-11-01"
+  },
+  "resources": [
+    {
+      "path": "data/accidents-by-year.csv",
+      "name": "accidents-by-year",
+      "title": "Accidents and deaths aboard by year, operation category and highest injury, 1982-2025",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "year", "type": "integer", "description": "Year of the accident (NTSB event date)." },
+          { "name": "operation_category", "type": "string", "description": "part_121 (air carriers under 14 CFR Part 121: scheduled airlines, large cargo and charter carriers), part_135 (commuter and on-demand operators under Part 135, including air taxis and air ambulances), part_91 (general aviation under Part 91, including subparts K and F), other (agricultural Part 137, external-load Part 133, public use, foreign air carriers Part 129, ultralights Part 103, Part 125, non-US registered, unknown). An accident involving several aircraft is counted once, in the first of part_121, part_135, part_91, other that any of its aircraft flew under.", "constraints": { "enum": ["part_121", "part_135", "part_91", "other"] } },
+          { "name": "highest_injury", "type": "string", "description": "Highest injury anyone suffered in the accident (NTSB ev_highest_injury): fatal, serious, minor, none or unknown.", "constraints": { "enum": ["fatal", "serious", "minor", "none", "unknown"] } },
+          { "name": "accidents", "type": "integer", "description": "Number of accidents." },
+          { "name": "fatalities_aboard", "type": "integer", "description": "People aboard the aircraft who died (NTSB inj_tot_f, summed). Deaths on the ground are not included." },
+          { "name": "not_final_reports", "type": "integer", "description": "How many of these accidents had no completed NTSB report (probable cause) in the 1 November 2026 database." },
+          { "name": "year_status", "type": "string", "description": "preliminary when more than 2% of that year's accidents had no completed report in the 1 November 2026 database (2024 and 2025); final otherwise.", "constraints": { "enum": ["final", "preliminary"] } }
+        ],
+        "primaryKey": ["year", "operation_category", "highest_injury"]
+      }
+    },
+    {
+      "path": "data/accidents.csv",
+      "name": "accidents",
+      "title": "One row per US civil aviation accident, 1982 to October 2026",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          { "name": "event_id", "type": "string", "description": "NTSB event id (ev_id), the key across NTSB's tables." },
+          { "name": "ntsb_number", "type": "string", "description": "NTSB case number (ntsb_no), as used in CAROL and NTSB reports." },
+          { "name": "date", "type": "date", "description": "Event date as recorded by NTSB. Many recent records give the time in UTC, so an evening accident can carry the next day's date." },
+          { "name": "state", "type": "string", "description": "US state or territory code (ev_state), e.g. CA, PR, GU; also AO (Atlantic Ocean), PO (Pacific Ocean), GM (Gulf of Mexico), CB (Caribbean). Empty when not recorded." },
+          { "name": "aircraft_count", "type": "integer", "description": "Number of aircraft involved." },
+          { "name": "aircraft_category", "type": "string", "description": "Category of the aircraft that sets operation_category (the first such aircraft): airplane, helicopter, glider, balloon, gyroplane, weight_shift, powered_parachute, ultralight, powered_lift, blimp, rocket or unknown." },
+          { "name": "far_part", "type": "string", "description": "NTSB far_part code of that aircraft: 121, 135, 091, 091K, 091F, 137, 133, 129, 125, 103, 107, PUBU (public use), ARMF (armed forces), NUSC/NUSN (non-US registered, commercial/non-commercial), UNK (unknown or not recorded)." },
+          { "name": "all_far_parts", "type": "string", "description": "Every far_part code among the aircraft involved, separated by semicolons." },
+          { "name": "operation_category", "type": "string", "description": "part_121, part_135, part_91 or other, as in accidents-by-year.csv.", "constraints": { "enum": ["part_121", "part_135", "part_91", "other"] } },
+          { "name": "highest_injury", "type": "string", "description": "fatal, serious, minor, none or unknown.", "constraints": { "enum": ["fatal", "serious", "minor", "none", "unknown"] } },
+          { "name": "fatalities_aboard", "type": "integer", "description": "People aboard who died (NTSB inj_tot_f)." },
+          { "name": "ground_fatalities", "type": "integer", "description": "People on the ground who died (NTSB inj_f_grnd). Empty when not recorded, which is most records from 2000 to 2019." },
+          { "name": "serious_injuries", "type": "integer", "description": "People seriously injured (NTSB inj_tot_s)." },
+          { "name": "report_status", "type": "string", "description": "final: NTSB has completed the report and probable cause (record status B). not_final: not completed in the 1 November 2026 database, usually because the investigation is still open.", "constraints": { "enum": ["final", "not_final"] } }
+        ],
+        "primaryKey": ["event_id"]
+      }
+    }
+  ]
+}
