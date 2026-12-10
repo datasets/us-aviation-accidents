@@ -1,7 +1,7 @@
 {
   "name": "us-aviation-accidents",
-  "title": "US aviation accidents, 1982–October 2026; annual counts, 1982–2025 (NTSB)",
-  "description": "This dataset contains 83,942 accidents in NTSB’s aviation database, dated 1 January 1982 to 28 October 2026 and selected using the US location rules below. Coverage includes civil aviation, public-use and military-coded records, and one Part 437 rocket accident. It has a slim event-level file (one row per accident, no personal names) and yearly counts of accidents and deaths aboard for 1982-2025, by operation category (Part 121 air carriers, Part 135 commuter and on-demand, Part 91 general aviation, other) and highest injury. Counts, not rates: no flight hours or passenger numbers are included.",
+  "title": "US Aviation Accidents, 1982–October 2026 (NTSB)",
+  "description": "NTSB accident records under the stated US location rules through 28 October 2026, plus annual accident and onboard death counts for 1982–2025. Frozen November 2026 database snapshot. Includes public-use and military-coded records; counts are not exposure-adjusted rates.",
   "status": "structured",
   "version": "2026.11.0",
   "licenses": [

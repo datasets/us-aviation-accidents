@@ -1,3 +1,7 @@
+NTSB accident records under the stated US location rules through 28 October 2026, plus annual accident and onboard death counts for 1982–2025. Frozen November 2026 database snapshot. Includes public-use and military-coded records; counts are not exposure-adjusted rates.
+
+## Coverage and sources
+
 This dataset contains 83,942 accidents in NTSB’s aviation database, dated 1 January 1982 to 28 October 2026 and selected using the US location rules below. Coverage includes civil aviation, public-use and military-coded records, and one Part 437 rocket accident. Two files: one row per accident (date, state, aircraft category, the federal rules the flight operated under, highest injury, deaths, report status; no personal names), and yearly counts of accidents and deaths aboard for 1982-2025 by operation category (Part 121 air carriers, Part 135 commuter and on-demand, Part 91 general aviation, other) and highest injury. Source: NTSB's downloadable aviation database.
 
 This is a frozen snapshot of the NTSB database dated 1 November 2026, which holds accidents up to 28 October 2026. NTSB has announced that the downloadable database moves to its Enterprise API platform on 5 April 2027.
