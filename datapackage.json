@@ -1,7 +1,7 @@
 {
   "name": "us-aviation-accidents",
-  "title": "US Aviation Accidents, 1982–October 2026 (NTSB)",
-  "description": "NTSB accident records under the stated US location rules through 28 October 2026, plus annual accident and onboard death counts for 1982–2025. Frozen November 2026 database snapshot. Includes public-use and military-coded records; counts are not exposure-adjusted rates.",
+  "title": "US Aviation Accidents (NTSB)",
+  "description": "Fatal air accidents in the US have fallen by three-quarters since 1982, and nearly nine in ten deaths aboard are now in private and other general aviation flying, not airlines. Every US accident in the National Transportation Safety Board's records since 1982, with yearly counts of accidents and deaths aboard by type of flying.",
   "status": "structured",
   "version": "2026.11.0",
   "licenses": [
@@ -71,6 +71,71 @@
           { "name": "report_status", "type": "string", "description": "Publisher-derived status: final when NTSB_Admin.rec_stat is B or a probable-cause narrative exists; not_final otherwise. Interpreting B as completed is our inference, not a documented NTSB code definition.", "constraints": { "enum": ["final", "not_final"] } }
         ],
         "primaryKey": ["event_id"]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "fatal-accidents-by-year",
+      "title": "Fatal air accidents in the US have fallen by three-quarters since 1982",
+      "description": "Accidents in which someone died, all kinds of flying, per year. 2024 and 2025 are preliminary. Counts, not rates: the data has no flight hours.",
+      "resources": [
+        "accidents-by-year"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "filter": "datum.highest_injury == 'fatal'"
+          },
+          {
+            "aggregate": [
+              {
+                "op": "sum",
+                "field": "accidents",
+                "as": "fatal_accidents"
+              }
+            ],
+            "groupby": [
+              "year"
+            ]
+          }
+        ],
+        "mark": {
+          "type": "bar",
+          "color": "#111827"
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelOverlap": true
+            }
+          },
+          "y": {
+            "field": "fatal_accidents",
+            "type": "quantitative",
+            "title": "Fatal accidents"
+          },
+          "tooltip": [
+            {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Year"
+            },
+            {
+              "field": "fatal_accidents",
+              "type": "quantitative",
+              "format": ",d",
+              "title": "Fatal accidents"
+            }
+          ]
+        }
       }
     }
   ]

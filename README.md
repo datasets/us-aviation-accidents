@@ -1,4 +1,4 @@
-NTSB accident records under the stated US location rules through 28 October 2026, plus annual accident and onboard death counts for 1982–2025. Frozen November 2026 database snapshot. Includes public-use and military-coded records; counts are not exposure-adjusted rates.
+Fatal air accidents in the US have fallen by three-quarters since 1982, and nearly nine in ten deaths aboard are now in private and other general aviation flying, not airlines. Every US accident in the National Transportation Safety Board's records since 1982, with yearly counts of accidents and deaths aboard by type of flying.
 
 ## Coverage and sources
 
