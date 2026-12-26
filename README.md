@@ -1,4 +1,4 @@
-Fatal air accidents in the US have fallen by three-quarters since 1982, and nearly nine in ten deaths aboard are now in private and other general aviation flying, not airlines. Every US accident in the National Transportation Safety Board's records since 1982, with yearly counts of accidents and deaths aboard by type of flying.
+Fatal air accidents in the US have fallen by three-quarters since 1982, and from 2016 to 2025 nearly nine in ten deaths aboard were in private and other general aviation flying, not airlines. Every US accident in the National Transportation Safety Board's records since 1982, with yearly counts of accidents and deaths aboard by type of flying.
 
 ## Coverage and sources
 
