@@ -65,8 +65,8 @@
           { "name": "all_far_parts", "type": "string", "description": "Every far_part code among the aircraft involved, separated by semicolons." },
           { "name": "operation_category", "type": "string", "description": "part_121, part_135, part_91 or other, as in accidents-by-year.csv.", "constraints": { "enum": ["part_121", "part_135", "part_91", "other"] } },
           { "name": "highest_injury", "type": "string", "description": "fatal, serious, minor, none or unknown.", "constraints": { "enum": ["fatal", "serious", "minor", "none", "unknown"] } },
-          { "name": "fatalities_aboard", "type": "integer", "description": "People aboard who died (NTSB inj_tot_f)." },
-          { "name": "ground_fatalities", "type": "integer", "description": "People on the ground who died (NTSB inj_f_grnd). Empty when not recorded, which is most records from 2000 to 2019." },
+          { "name": "fatalities_aboard", "type": "integer", "description": "People aboard who died within 30 days of the accident (NTSB inj_tot_f)." },
+          { "name": "ground_fatalities", "type": "integer", "description": "People on the ground who died within 30 days of the accident (NTSB inj_f_grnd). Empty when not recorded, which is most records from 2000 to 2019." },
           { "name": "serious_injuries", "type": "integer", "description": "People aboard seriously injured (NTSB inj_tot_s); excludes serious injuries on the ground." },
           { "name": "report_status", "type": "string", "description": "Publisher-derived status: final when NTSB_Admin.rec_stat is B or a probable-cause narrative exists; not_final otherwise. Interpreting B as completed is our inference, not a documented NTSB code definition.", "constraints": { "enum": ["final", "not_final"] } }
         ],
